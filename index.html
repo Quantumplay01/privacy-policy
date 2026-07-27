@@ -3,342 +3,593 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QuantumPlay Privacy Policy</title>
-
+<title>Privacy Policy — QuantumPlay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+  :root{
+    --void:#050507;
+    --abyss:#0c0b10;
+    --surface:#13111a;
+    --surface-raised:#1c1928;
+    --glass:rgba(255,255,255,.05);
+    --border:rgba(139,92,246,.14);
+    --border-strong:rgba(139,92,246,.32);
+    --purple:#8b5cf6;
+    --crimson:#e11d48;
+    --blue:#3b82f6;
+    --text-primary:#f8fafc;
+    --text-secondary:#94a3b8;
+    --text-disabled:#475569;
+    --success:#4ade80;
+  }
 
-body{
-    font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;
-    background:#0d1117;
-    color:#e6edf3;
-    line-height:1.8;
-}
+  *{box-sizing:border-box; margin:0; padding:0;}
 
-header{
-    background:linear-gradient(135deg,#111827,#1f2937);
-    padding:70px 20px;
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--void);
+    color:var(--text-primary);
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+
+  /* ambient cosmic backdrop */
+  body::before{
+    content:"";
+    position:fixed; inset:0; z-index:-1;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -5%, rgba(139,92,246,.16), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(225,29,72,.10), transparent 55%),
+      radial-gradient(ellipse 800px 600px at 50% 100%, rgba(59,130,246,.07), transparent 60%),
+      var(--void);
+  }
+
+  a{color:var(--purple); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible, button:focus-visible, .toc a:focus-visible{
+    outline:2px solid var(--purple); outline-offset:3px; border-radius:4px;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    background:linear-gradient(90deg, var(--purple), var(--crimson));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+
+  /* ── HERO ── */
+  .hero{
+    position:relative;
+    padding:96px 24px 72px;
     text-align:center;
-    border-bottom:1px solid #30363d;
-}
+    border-bottom:1px solid var(--border);
+    overflow:hidden;
+  }
+  .hero-glow{
+    position:absolute; top:-160px; left:50%; transform:translateX(-50%);
+    width:640px; height:320px;
+    background:radial-gradient(ellipse, rgba(139,92,246,.35), transparent 70%);
+    filter:blur(20px);
+    pointer-events:none;
+  }
+  .hero h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(36px, 6vw, 64px);
+    letter-spacing:-0.02em;
+    margin:18px 0 16px;
+    background:linear-gradient(180deg, #ffffff, #cbd5e1);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p.sub{
+    max-width:560px;
+    margin:0 auto;
+    color:var(--text-secondary);
+    font-size:16px;
+  }
+  .hero .meta{
+    margin-top:28px;
+    display:inline-flex;
+    gap:10px;
+    align-items:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--text-disabled);
+    background:var(--glass);
+    border:1px solid var(--border);
+    padding:8px 16px;
+    border-radius:100px;
+  }
+  .meta .dot{width:6px;height:6px;border-radius:50%;background:var(--success); box-shadow:0 0 8px var(--success);}
 
-header h1{
-    font-size:46px;
-    margin-bottom:15px;
-}
+  /* ── LAYOUT ── */
+  .layout{
+    max-width:1180px;
+    margin:0 auto;
+    padding:64px 24px 120px;
+    display:grid;
+    grid-template-columns:260px minmax(0,1fr);
+    gap:56px;
+    align-items:start;
+  }
 
-header p{
-    color:#9ca3af;
-    font-size:18px;
-}
-
-.container{
-    width:min(1000px,92%);
-    margin:50px auto;
-}
-
-.card{
-    background:#161b22;
-    border:1px solid #30363d;
-    border-radius:18px;
-    padding:35px;
-    margin-bottom:30px;
-}
-
-h2{
-    font-size:28px;
-    margin-bottom:18px;
-}
-
-h3{
-    margin-top:25px;
-    margin-bottom:12px;
-    font-size:22px;
-}
-
-p{
-    margin-bottom:16px;
-}
-
-ul{
-    margin-left:25px;
-    margin-top:10px;
-}
-
-li{
-    margin-bottom:10px;
-}
-
-strong{
-    color:#ffffff;
-}
-
-a{
-    color:#58a6ff;
+  /* ── TOC ── */
+  .toc{
+    position:sticky;
+    top:32px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:20px 18px;
+  }
+  .toc-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--text-disabled);
+    margin-bottom:14px;
+    padding-left:2px;
+  }
+  .toc ol{list-style:none;}
+  .toc li{margin-bottom:2px;}
+  .toc a{
+    display:block;
+    color:var(--text-secondary);
+    font-size:13.5px;
+    padding:8px 10px;
+    border-radius:8px;
+    border-left:2px solid transparent;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .toc a:hover{
+    background:var(--glass);
+    color:var(--text-primary);
     text-decoration:none;
-}
+    border-left-color:var(--purple);
+  }
 
-a:hover{
-    text-decoration:underline;
-}
+  /* ── CONTENT ── */
+  .content section{
+    margin-bottom:52px;
+    scroll-margin-top:32px;
+  }
+  .content section:last-child{margin-bottom:0;}
 
-.footer{
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:18px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--border);
+  }
+  .sec-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--purple);
+    opacity:.8;
+  }
+  .content h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:24px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .content h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:16px;
+    font-weight:600;
+    margin:22px 0 8px;
+    color:var(--text-primary);
+  }
+  .content p{
+    color:var(--text-secondary);
+    font-size:15px;
+    margin-bottom:14px;
+    max-width:70ch;
+  }
+  .content p strong{color:var(--text-primary); font-weight:600;}
+  .content ul{margin:0 0 14px 0; padding-left:0; list-style:none;}
+  .content ul li{
+    position:relative;
+    padding-left:22px;
+    color:var(--text-secondary);
+    font-size:15px;
+    margin-bottom:9px;
+    max-width:68ch;
+  }
+  .content ul li::before{
+    content:"";
+    position:absolute; left:2px; top:9px;
+    width:6px; height:6px;
+    border-radius:1px;
+    background:var(--purple);
+    transform:rotate(45deg);
+  }
+  .content ul li strong{color:var(--text-primary); font-weight:600;}
+
+  .note{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-left:3px solid var(--blue);
+    border-radius:10px;
+    padding:14px 18px;
+    font-size:13.5px;
+    color:var(--text-secondary);
+    margin:16px 0;
+  }
+
+  /* ── PERMISSION / DATA CARDS ── */
+  .grid-cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:14px;
+    margin:20px 0 8px;
+  }
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:18px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .card:hover{border-color:var(--border-strong); transform:translateY(-2px);}
+  .card .icon{
+    width:34px; height:34px;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:9px;
+    background:linear-gradient(135deg, rgba(139,92,246,.18), rgba(225,29,72,.12));
+    margin-bottom:12px;
+    font-size:16px;
+  }
+  .card h4{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:14.5px;
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .card p{font-size:13px; color:var(--text-secondary); margin:0;}
+
+  /* ── DATA FLOW DIAGRAM (signature element) ── */
+  .flow{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:28px 24px;
+    margin:22px 0 8px;
+  }
+  .flow-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 0;
+    border-bottom:1px dashed var(--border);
+  }
+  .flow-row:last-child{border-bottom:none;}
+  .flow-node{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    padding:7px 12px;
+    border-radius:8px;
+    background:var(--surface-raised);
+    color:var(--text-primary);
+    white-space:nowrap;
+    border:1px solid var(--border);
+  }
+  .flow-node.you{border-color:var(--border-strong); color:var(--purple);}
+  .flow-arrow{
+    flex:1;
+    height:1px;
+    background:repeating-linear-gradient(90deg, var(--text-disabled) 0 5px, transparent 5px 9px);
+    position:relative;
+    min-width:24px;
+  }
+  .flow-arrow::after{
+    content:"";
+    position:absolute; right:-1px; top:-3px;
+    width:0; height:0;
+    border-top:3px solid transparent;
+    border-bottom:3px solid transparent;
+    border-left:5px solid var(--text-disabled);
+  }
+  .flow-desc{
+    font-size:12.5px;
+    color:var(--text-secondary);
+    flex:1.4;
+    min-width:180px;
+  }
+  .flow-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    padding:3px 8px;
+    border-radius:100px;
+    white-space:nowrap;
+  }
+  .flow-tag.local{background:rgba(74,222,128,.12); color:var(--success);}
+  .flow-tag.cloud{background:rgba(139,92,246,.15); color:var(--purple);}
+  .flow-tag.p2p{background:rgba(59,130,246,.15); color:var(--blue);}
+
+  /* ── TABLE ── */
+  table{width:100%; border-collapse:collapse; margin:16px 0 8px; font-size:14px;}
+  th{
+    text-align:left;
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--text-disabled);
+    padding:0 14px 10px;
+    border-bottom:1px solid var(--border);
+  }
+  td{
+    padding:12px 14px;
+    color:var(--text-secondary);
+    border-bottom:1px solid rgba(255,255,255,.04);
+    vertical-align:top;
+  }
+  td:first-child, th:first-child{padding-left:0;}
+  tr:last-child td{border-bottom:none;}
+  td strong{color:var(--text-primary); font-weight:600;}
+
+  /* ── FOOTER ── */
+  footer{
+    border-top:1px solid var(--border);
+    padding:40px 24px 60px;
     text-align:center;
-    padding:40px 20px;
-    color:#8b949e;
-    border-top:1px solid #30363d;
-    margin-top:60px;
-}
+  }
+  footer p{color:var(--text-disabled); font-size:12.5px; max-width:560px; margin:0 auto;}
+  footer .brand{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    letter-spacing:2px;
+    color:var(--text-secondary);
+    margin-bottom:10px;
+    font-size:13px;
+  }
 
-.badge{
-    display:inline-block;
-    margin-top:20px;
-    padding:10px 18px;
-    border-radius:30px;
-    background:#21262d;
-    font-size:14px;
-}
+  /* ── MOBILE ── */
+  @media (max-width: 860px){
+    .layout{grid-template-columns:1fr; padding:40px 18px 80px;}
+    .toc{position:static; margin-bottom:8px;}
+    .hero{padding:64px 20px 48px;}
+  }
 
-@media(max-width:700px){
-
-header h1{
-font-size:34px;
-}
-
-.card{
-padding:24px;
-}
-
-h2{
-font-size:24px;
-}
-
-h3{
-font-size:20px;
-}
-
-}
+  ::selection{background:rgba(139,92,246,.35); color:#fff;}
 </style>
-
 </head>
 <body>
 
-<header>
-
-<h1>QuantumPlay</h1>
-
-<p>Privacy Policy</p>
-
-<div class="badge">
-Last Updated: July 27, 2026
-</div>
-
+<header class="hero">
+  <div class="hero-glow"></div>
+  <span class="eyebrow">QuantumPlay · Data &amp; Privacy</span>
+  <h1>Privacy Policy</h1>
+  <p class="sub">A plain account of what QuantumPlay collects, why it's needed, and what stays on your own devices.</p>
+  <div class="meta"><span class="dot"></span> Last updated: July 28, 2026</div>
 </header>
 
-<div class="container">
+<div class="layout">
 
-<div class="card">
+  <nav class="toc" aria-label="Table of contents">
+    <div class="toc-label">On this page</div>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#data-we-collect">Information we collect</a></li>
+      <li><a href="#permissions">Permissions explained</a></li>
+      <li><a href="#data-flow">Where your data goes</a></li>
+      <li><a href="#how-we-use">How we use it</a></li>
+      <li><a href="#sharing">Third parties</a></li>
+      <li><a href="#retention">Storage &amp; retention</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#your-choices">Your choices</a></li>
+      <li><a href="#children">Children's privacy</a></li>
+      <li><a href="#changes">Changes to this policy</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
 
-<p>
-This Privacy Policy describes how <strong>QuantumPlay</strong> ("the App", "we", "us") handles your information.
-QuantumPlay is a personal media manager, player, and casting application that lets you browse, organize, play, and cast media stored on your own device.
-</p>
+  <main class="content">
 
+    <section id="overview">
+      <div class="sec-head"><span class="sec-num">00</span><h2>Overview</h2></div>
+      <p>QuantumPlay is a media app built around <strong>your own files</strong>. Most of what you watch lives on your phone or tablet and is served directly to your TV over your local Wi-Fi — it is never uploaded to us. This policy explains the smaller set of data that <em>does</em> pass through our servers (your account, sync settings, and Watch Party session info), what device permissions we ask for and why, and the choices you have over all of it.</p>
+    </section>
+
+    <section id="data-we-collect">
+      <div class="sec-head"><span class="sec-num">01</span><h2>Information we collect</h2></div>
+
+      <h3>Account information</h3>
+      <p>When you create a QuantumPlay account, we collect your <strong>email address</strong> and store an authentication record for it. If you set a display name or profile photo, that's stored too and shown to devices you pair or watch with.</p>
+
+      <h3>Local media library</h3>
+      <p>To scan and organize your videos and documents, the app reads file metadata (titles, file paths, sizes, durations) from your device storage. This index is built and kept <strong>on your device</strong>; the underlying video and document files are never uploaded to our servers.</p>
+
+      <h3>Watch activity</h3>
+      <p>We store your <strong>continue-watching progress</strong> (title, position, timestamp) tied to your account, so it can sync across your paired phone and TV.</p>
+
+      <h3>Device pairing data</h3>
+      <p>Pairing your phone to a TV creates a link record containing both devices' account IDs, device model, and the time of pairing, so your library can be found by devices you've authorized.</p>
+
+      <h3>Watch Party data</h3>
+      <p>Starting or joining a Watch Party creates a temporary session record: participant display names, profile photos, and whether each person's microphone or camera is active. This record is deleted when the session ends.</p>
+
+      <h3>Camera &amp; microphone</h3>
+      <p>If you scan a QR code or join a Watch Party video/voice call, we access your camera and/or microphone for that action only. Watch Party audio and video streams directly between participants' devices and are not recorded or stored by us.</p>
+    </section>
+
+    <section id="permissions">
+      <div class="sec-head"><span class="sec-num">02</span><h2>Permissions explained</h2></div>
+      <p>Android will ask you to approve the following permissions. Each is tied to a specific feature — the app won't work correctly without them, but you can review or revoke any of them in your device Settings at any time.</p>
+
+      <div class="grid-cards">
+        <div class="card">
+          <div class="icon">📁</div>
+          <h4>Storage / All files access</h4>
+          <p>Scans and plays the videos and documents already on your device.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📷</div>
+          <h4>Camera</h4>
+          <p>Scans TV pairing QR codes and powers Watch Party video calls.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🎙️</div>
+          <h4>Microphone</h4>
+          <p>Used only during an active Watch Party voice or video call.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📶</div>
+          <h4>Wi‑Fi / network state</h4>
+          <p>Discovers and streams to your TV over your local network.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🔔</div>
+          <h4>Notifications</h4>
+          <p>Shows playback controls and the streaming-service status while active.</p>
+        </div>
+        <div class="card">
+          <div class="icon">⚡</div>
+          <h4>Wake lock / foreground service</h4>
+          <p>Keeps streaming to your TV running while the app is backgrounded.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="data-flow">
+      <div class="sec-head"><span class="sec-num">03</span><h2>Where your data goes</h2></div>
+      <p>Not everything goes to the same place. Here's the actual route each type of data takes:</p>
+
+      <div class="flow">
+        <div class="flow-row">
+          <span class="flow-node you">Your phone</span>
+          <span class="flow-arrow"></span>
+          <span class="flow-node">Your TV</span>
+          <span class="flow-desc">Video files, streamed directly over your Wi‑Fi network</span>
+          <span class="flow-tag local">Local only</span>
+        </div>
+        <div class="flow-row">
+          <span class="flow-node you">Your device</span>
+          <span class="flow-arrow"></span>
+          <span class="flow-node">Firebase</span>
+          <span class="flow-desc">Account, watch progress, pairing links, Watch Party room metadata</span>
+          <span class="flow-tag cloud">Cloud sync</span>
+        </div>
+        <div class="flow-row">
+          <span class="flow-node you">Watch Party host</span>
+          <span class="flow-arrow"></span>
+          <span class="flow-node">Watch Party guest</span>
+          <span class="flow-desc">Live audio/video and file chunks, sent peer‑to‑peer via WebRTC</span>
+          <span class="flow-tag p2p">Peer‑to‑peer</span>
+        </div>
+        <div class="flow-row">
+          <span class="flow-node you">Your device</span>
+          <span class="flow-arrow"></span>
+          <span class="flow-node">TMDB</span>
+          <span class="flow-desc">Title lookups only, to fetch posters, ratings and descriptions</span>
+          <span class="flow-tag cloud">Third party</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-we-use">
+      <div class="sec-head"><span class="sec-num">04</span><h2>How we use it</h2></div>
+      <ul>
+        <li><strong>To operate the app</strong> — authenticating you, keeping your library in sync across your own devices, and pairing your phone with a TV.</li>
+        <li><strong>To provide Watch Party</strong> — connecting participants, showing who's in a session, and relaying playback commands (play, pause, seek) between devices.</li>
+        <li><strong>To display metadata</strong> — matching your local files against TMDB to show posters, cast info, and descriptions.</li>
+        <li><strong>To maintain security</strong> — verifying your email, protecting your account, and preventing unauthorized access to your paired devices.</li>
+      </ul>
+      <p>We do not use your data for advertising, and we do not sell it.</p>
+    </section>
+
+    <section id="sharing">
+      <div class="sec-head"><span class="sec-num">05</span><h2>Third parties</h2></div>
+      <p>QuantumPlay relies on a small number of infrastructure providers to function. We don't share your data beyond what's required for these services to work:</p>
+      <table>
+        <thead>
+          <tr><th>Service</th><th>Purpose</th><th>What it sees</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Firebase (Google)</strong></td>
+            <td>Authentication, account sync, TV pairing, Watch Party signaling</td>
+            <td>Email, display name, photo, watch progress, device pairing IDs</td>
+          </tr>
+          <tr>
+            <td><strong>TMDB</strong></td>
+            <td>Movie and show metadata</td>
+            <td>Title search queries only — no account or personal data</td>
+          </tr>
+          <tr>
+            <td><strong>Google Cast</strong></td>
+            <td>Casting to supported devices, when used</td>
+            <td>Playback session info while casting is active</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="retention">
+      <div class="sec-head"><span class="sec-num">06</span><h2>Storage &amp; retention</h2></div>
+      <ul>
+        <li><strong>Your media files</strong> never leave your device unless you personally stream them to a TV you've paired, over your own network.</li>
+        <li><strong>Account and sync data</strong> is stored in Firebase and kept for as long as your account is active.</li>
+        <li><strong>Watch Party session data</strong> is temporary and removed once the session ends.</li>
+        <li><strong>Device pairing links</strong> persist until you disconnect a TV from your account, at which point both sides of the link are removed.</li>
+      </ul>
+    </section>
+
+    <section id="security">
+      <div class="sec-head"><span class="sec-num">07</span><h2>Security</h2></div>
+      <p>Account access is protected by Firebase Authentication with email verification. Device-to-device connections (TV pairing, Watch Party) use authenticated tokens scoped to your account, so only devices you've explicitly linked can reach your library. No method of transmission or storage is completely secure, but we apply industry-standard practices to protect your information.</p>
+    </section>
+
+    <section id="your-choices">
+      <div class="sec-head"><span class="sec-num">08</span><h2>Your choices</h2></div>
+      <ul>
+        <li><strong>Revoke permissions</strong> anytime from your device's Settings — the app will prompt again only when a feature needs them.</li>
+        <li><strong>Disconnect a paired TV</strong> from Settings to immediately remove both sides of the link.</li>
+        <li><strong>End a Watch Party</strong> to remove its session data.</li>
+        <li><strong>Delete your account</strong> from Settings, which removes your authentication record and associated sync data.</li>
+      </ul>
+    </section>
+
+    <section id="children">
+      <div class="sec-head"><span class="sec-num">09</span><h2>Children's privacy</h2></div>
+      <p>QuantumPlay is not directed at children under 13, and we do not knowingly collect personal information from them. If you believe a child has provided us with personal data, contact us and we'll remove it.</p>
+    </section>
+
+    <section id="changes">
+      <div class="sec-head"><span class="sec-num">10</span><h2>Changes to this policy</h2></div>
+      <p>If this policy changes, we'll update the "Last updated" date at the top of this page. Significant changes will be notified in-app.</p>
+    </section>
+
+    <section id="contact">
+      <div class="sec-head"><span class="sec-num">11</span><h2>Contact</h2></div>
+      <p>Questions about this policy or your data can be sent to <a href="mailto:arghabasu248@gmail.com">arghabasu248@gmail.com</a>.</p>
+    </section>
+
+  </main>
 </div>
 
-<div class="card">
-
-<h2>Information We Collect</h2>
-
-<h3>Account Information</h3>
-
-<p>
-If you choose to sign in with Google, we receive your name, email address, and profile picture through Firebase Authentication.
-This information is used only to identify your account within the application, including syncing paired TV devices and Watch Party sessions.
-</p>
-
-<h3>Files on Your Device</h3>
-
-<p>
-QuantumPlay requests permission to access videos, audio, photos, and documents stored on your device so you can browse and play your own content.
-</p>
-
-<p>
-<strong>Your files are never uploaded to our servers or any third party.</strong>
-</p>
-
-<ul>
-<li>Files are read locally to display them inside the application.</li>
-<li>Files may be streamed over your local Wi-Fi network to your own paired QuantumPlay TV device for casting.</li>
-</ul>
-
-<h3>Watch History</h3>
-
-<p>
-Your watch history and playback progress are stored locally on your own device using a local database.
-This information is never transmitted to our servers.
-</p>
-
-<h3>Camera and Microphone</h3>
-
-<ul>
-<li>The camera is used for QR code scanning when pairing with a TV and for optional document scanning.</li>
-
-<li>The camera and microphone are also used by the optional Watch Party feature, allowing participants to communicate while watching together. Audio and video are transmitted only for the Watch Party session and are not recorded or stored by us.</li>
-
-</ul>
-
-<h3>Watch Party Session Data</h3>
-
-<p>
-When you create or join a Watch Party, temporary session information such as room code, participant identifiers, and playback synchronization (play, pause, seek position) is stored in Firebase Realtime Database to keep all participants synchronized.
-This temporary data is automatically removed once the session ends.
-</p>
-
-<h3>Third-Party Movie & TV Metadata</h3>
-
-<p>
-QuantumPlay uses
-<a href="https://www.themoviedb.org/" target="_blank">
-The Movie Database (TMDb)
-</a>
-to retrieve movie titles, posters, ratings, and descriptions.
-Only the title or filename of your local media is used for metadata lookup.
-Your actual media files are never uploaded.
-</p>
-
-<p>
-This product uses the TMDb API but is not endorsed or certified by TMDb.
-</p>
-
-</div>
-
-<div class="card">
-
-<h2>What We Do Not Collect</h2>
-
-<ul>
-<li>Precise or approximate location.</li>
-<li>Contacts.</li>
-<li>SMS or call history.</li>
-<li>Advertising identifiers.</li>
-<li>Your local media files.</li>
-</ul>
-
-<p>
-QuantumPlay does not display advertisements.
-</p>
-
-</div>
-
-<div class="card">
-
-<h2>Data Sharing</h2>
-
-<p>
-We do not sell your personal information.
-</p>
-
-<p>
-Information is shared only when necessary to provide app functionality.
-</p>
-
-<ul>
-
-<li>
-Firebase (Authentication and Realtime Database) for sign-in and Watch Party synchronization.
-</li>
-
-<li>
-TMDb for retrieving movie and TV metadata based on title lookup.
-</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h2>Data Retention & Deletion</h2>
-
-<ul>
-
-<li>Watch history and cached thumbnails remain on your device until you clear app data or uninstall the application.</li>
-
-<li>Watch Party session information is automatically removed after the session ends.</li>
-
-<li>To request deletion of your account-related information, contact us using the email below.</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h2>Children's Privacy</h2>
-
-<p>
-QuantumPlay is not intended for children under the age of 13.
-We do not knowingly collect personal information from children.
-</p>
-
-</div>
-
-<div class="card">
-
-<h2>Security</h2>
-
-<p>
-We use industry-standard security practices, including Firebase security features, to help protect the information processed by the application.
-However, no method of electronic storage or transmission over the Internet can be guaranteed to be completely secure.
-</p>
-
-</div>
-
-<div class="card">
-
-<h2>Changes to This Privacy Policy</h2>
-
-<p>
-This Privacy Policy may be updated periodically.
-Any updates will be posted on this page together with a revised "Last Updated" date.
-</p>
-
-</div>
-
-<div class="card">
-
-<h2>Contact Us</h2>
-
-<p>
-If you have any questions regarding this Privacy Policy or would like to request deletion of your account information, please contact us:
-</p>
-
-<p>
-
-<strong>Email:</strong><br>
-
-<a href="mailto:arghabasu248@gmail.com">
-arghabasu248@gmail.com
-</a>
-
-</p>
-
-</div>
-
-</div>
-
-<div class="footer">
-
-<p><strong>QuantumPlay</strong></p>
-
-<p>© 2026 QuantumPlay. All rights reserved.</p>
-
-</div>
+<footer>
+  <div class="brand">QUANTUMPLAY</div>
+  <p>This page describes data handling for the QuantumPlay mobile and TV apps. It is provided for transparency to users and does not constitute legal advice.</p>
+</footer>
 
 </body>
 </html>
